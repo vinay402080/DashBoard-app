@@ -30,15 +30,27 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
+                        <div class="collapse navbar-collapse justify-content-end">
+                            <ul class="navbar-nav ms-auto">
+                                <li class="nav-item">
+                                    <a class="nav-link fw-bold text-dark"><img src="~/images/icons/User_Male.jpg" alt="User" width="28" height="28" />Vinay Kumar</a>
+                                </li>
+                            </ul>
+                        </div>
                     </ul>
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
+    <div class="d-flex" id="layout-main">
+        <div id="sidebar-wrapper">
+            @Html.Partial("_sidebar")
+        </div>
+        <div id="main-content" class="flex-grow-1 p-4">
+            <main role="main">
+                @RenderBody()
+            </main>
+        </div>
     </div>
 
     @* <footer class="border-top footer text-muted">
