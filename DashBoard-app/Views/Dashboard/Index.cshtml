@@ -1,0 +1,109 @@
+﻿@model DashboardViewModel
+@{
+    ViewBag.Title = "Monitoring Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row align-items-center mb-4">
+        <div class="col">
+            <h2 class="display-5">
+                <i class="bi bi-speedometer2 text-primary"></i>
+                Monitoring Dashboard
+            </h2>
+            <p class="text-muted mb-0">Overview of all Function Apps and Service Buses</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Function Apps Summary -->
+        @foreach (var functionApp in Model.FunctionApps)
+        {
+            <div class="col-xl-4 col-md-6">
+                <a href="@Url.Action("FunctionAppDetails", "Dashboard", new { id = functionApp.ServiceName })" class="text-decoration-none text-dark">
+                    <div class="card border-success border-2 shadow-sm dashboard-tile h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <img src="~/images/icons/function_app.png" alt="Function App Icon" width="32" height="32" class="me-2" />
+                                <h5 class="card-title mb-0 flex-grow-1">@functionApp.ServiceName</h5>
+                                <span class="badge rounded-pill bg-@(functionApp.IsActive ? "success" : "danger") ms-2" style="color: #fff !important;">
+                                    <i class="bi @(functionApp.IsActive ? "bi-play-circle-fill" : "bi-x-circle-fill")"></i>
+                                    @(functionApp.IsActive ? "Active" : "Inactive")
+                                </span>
+
+                            </div>
+                            <div class="mb-2">
+                                <span class="text-muted small">Last Run:</span>
+                                <span class="fw-semibold">@functionApp.LastRunTime</span>
+                            </div>
+                            <div>
+                                <span class="text-muted small">Status:</span>
+                                <span class="fw-bold text-@(functionApp.IsActive ? "success" : "danger")">
+                                    @(functionApp.IsActive ? "✔ Running" : "✘ Stopped")
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+
+        <!-- Service Buses Summary -->
+        @foreach (var serviceBus in Model.ServiceBuses)
+        {
+            <div class="col-xl-4 col-md-6">
+                <a href="@Url.Action("ServiceBusDetails", "Dashboard", new { id = serviceBus.ServiceName })" class="text-decoration-none text-dark">
+                    <div class="card border-primary border-2 shadow-sm dashboard-tile h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <img src="~/images/icons/service_bus.png" alt="Service Bus Icon" width="32" height="32" class="me-2" />
+                                <h5 class="card-title mb-0 flex-grow-1">@serviceBus.ServiceName</h5>
+                                <span class="badge rounded-pill bg-@(serviceBus.IsActive ? "primary" : "danger") ms-2"style="color: #fff !important;">
+                                    <i class="bi @(serviceBus.IsActive ? "bi-check-circle-fill" : "bi-x-circle-fill")"></i>
+                                    @(serviceBus.IsActive ? "Operational" : "Down")
+                                </span>
+                            </div>
+                            <div class="mb-2">
+                                <span class="text-muted small">Last Message:</span>
+                                <span class="fw-semibold">@serviceBus.LastMessageTime</span>
+                            </div>
+                            <div>
+                                <span class="text-muted small">Status:</span>
+                                <span class="fw-bold text-@(serviceBus.IsActive ? "primary" : "danger")">
+                                    @(serviceBus.IsActive ? "✔ Operational" : "✘ Down")
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .dashboard-tile {
+            transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+        }
+
+            .dashboard-tile:hover {
+                box-shadow: 0 0.5rem 1rem rgba(13,110,253,0.15);
+                transform: translateY(-2px) scale(1.01);
+                border-color: #0d6efd !important;
+                cursor: pointer;
+            }
+
+        .card-title {
+            font-size: 1.25rem;
+        }
+        /* Remove blue link color on all text inside the card */
+        .dashboard-tile, .dashboard-tile * {
+            color: inherit !important;
+        }
+    </style>
+}
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+}

@@ -1,0 +1,216 @@
+﻿@model ServiceBusStatusViewModel
+@{
+    ViewBag.Title = $"{Model.ServiceName} - Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <!-- Dashboard Header -->
+    <div class="row align-items-center mb-4">
+        <div class="col">
+            <h2 class="display-5">
+                <i class="bi bi-diagram-3-fill text-primary"></i>
+                @Model.ServiceName Dashboard
+            </h2>
+            <span class="badge bg-@(Model.IsActive ? "primary" : "danger") fs-6">
+                @(Model.IsActive ? "Operational" : "Down")
+            </span>
+        </div>
+        <div class="col-auto text-end">
+            <span class="text-muted">Last Message: @Model.LastMessageTime</span>
+        </div>
+    </div>
+
+    <!-- Dashboard Grid -->
+    <div class="row g-4">
+        <!-- Service Bus Summary -->
+        <div class="col-md-4">
+            <div class="card shadow border-0">
+                <div class="card-header bg-primary text-white">
+                    <i class="bi bi-info-circle"></i> Summary
+                </div>
+                <div class="card-body">
+                    <p><strong>Version:</strong> @Model.Version</p>
+                    <p><strong>Status Message:</strong> @Model.StatusMessage</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Processing Statistics -->
+        <div class="col-md-4">
+            <div class="card shadow border-0">
+                <div class="card-header bg-success text-white">
+                    <i class="bi bi-bar-chart-steps"></i> Processing Stats
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <span>Messages Processed</span>
+                        <span class="fw-bold">@Model.MessagesProcessed</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span>Avg Processing</span>
+                        <span>@Model.AvgProcessingTime ms</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span>Max Processing</span>
+                        <span>@Model.MaxProcessingTime ms</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Failures & Alerts -->
+        <div class="col-md-4">
+            <div class="card shadow border-0">
+                <div class="card-header bg-danger text-white">
+                    <i class="bi bi-exclamation-triangle-fill"></i> Failures & Alerts
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <span>Dead-lettered</span>
+                        <span class="badge bg-danger">@Model.DeadLetteredMessages</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span>Latest Failure</span>
+                        <span class="text-truncate" style="max-width: 150px;">@Model.LatestFailureReason</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span>Alerts</span>
+                        <span class="badge bg-warning text-dark">@Model.AlertsTriggered</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resource Utilization & Dependencies -->
+    <div class="row g-4 mt-2">
+        <!-- Resource Utilization -->
+        <div class="col-md-6">
+            <div class="card shadow border-0">
+                <div class="card-header bg-info text-white">
+                    <i class="bi bi-cpu"></i> Resource Utilization
+                </div>
+                <div class="card-body">
+                    <div class="mb-2">
+                        <span>CPU Usage</span>
+                        <div class="progress">
+                            <div class="progress-bar bg-success" style="width:@Model.CpuUsage%;">@Model.CpuUsage%</div>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <span>Memory Usage</span>
+                        <div class="progress">
+                            <div class="progress-bar bg-warning" style="width:@(Model.MemoryUsage / 2048 * 100)%;">
+                                @Model.MemoryUsage MB
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <span>Network Usage</span>
+                        <div class="progress">
+                            <div class="progress-bar bg-info" style="width:@(Model.NetworkUsage / 1024 * 100)%;">
+                                @Model.NetworkUsage KB
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dependencies Health -->
+        <div class="col-md-6">
+            <div class="card shadow border-0">
+                <div class="card-header bg-secondary text-white">
+                    <i class="bi bi-link-45deg"></i> Dependencies
+                </div>
+                <div class="card-body">
+                    <ul class="list-group">
+                        @foreach (var dep in Model.Dependencies)
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>
+                                    <i class="bi bi-circle-fill text-@(dep.IsHealthy ? "success" : "danger")"></i>
+                                    <strong>@dep.Name</strong>
+                                </span>
+                                <span class="text-muted small">RT: @dep.LastResponseTime ms</span>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logs & Message Trends -->
+    <div class="row g-4 mt-2">
+        <!-- Recent Logs -->
+        <div class="col-md-6">
+            <div class="card shadow border-0 h-100">
+                <div class="card-header bg-dark text-white">
+                    <i class="bi bi-journal-text"></i> Recent Logs
+                </div>
+                <div class="card-body" style="max-height: 250px; overflow-y: auto;">
+                    <ul class="list-group list-group-flush">
+                        @foreach (var log in Model.Logs.Take(10))
+                        {
+                            <li class="list-group-item">
+                                <span class="badge bg-secondary">@log.Timestamp</span>
+                                <span class="badge bg-@(log.LogLevel == "Error" ? "danger" : log.LogLevel == "Warning" ? "warning text-dark" : "success")">@log.LogLevel</span>
+                                <span>@log.Message</span>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Message Trends Chart -->
+        <div class="col-md-6">
+            <div class="card shadow border-0 h-100">
+                <div class="card-header bg-primary text-white">
+                    <i class="bi bi-graph-up"></i> Message Trends
+                </div>
+                <div class="card-body">
+                    <canvas id="messageTrendsChart" height="120"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Prepare data for the trends chart
+        var trendLabels = [@string.Join(",", Model.MessageTrends.Select(e => $"'{e.Timestamp}'"))];
+        var trendData = [@string.Join(",", Model.MessageTrends.Select(e => e.Value))];
+
+        var ctx = document.getElementById('messageTrendsChart').getContext('2d');
+        var messageTrendsChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: trendLabels,
+                datasets: [{
+                    label: 'Messages',
+                    data: trendData,
+                    borderColor: 'rgba(0,123,255,1)',
+                    backgroundColor: 'rgba(0,123,255,0.1)',
+                    fill: true,
+                    tension: 0.3,
+                    pointRadius: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    x: { display: true },
+                    y: { display: true, beginAtZero: true }
+                }
+            }
+        });
+    </script>
+}
