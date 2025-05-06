@@ -1,0 +1,72 @@
+﻿<style>
+    .appinsights-card {
+        border-left: 6px solid #0dcaf0;
+        background: linear-gradient(135deg, #e0f7ff 0%, #c0f0ff 100%);
+        border-radius: 0.75rem;
+        transition: box-shadow 0.3s ease;
+    }
+
+        .appinsights-card:hover {
+            box-shadow: 0 0.75rem 1.5rem rgba(13, 202, 240, 0.4);
+        }
+
+    .appinsights-icon {
+        color: #0dcaf0;
+        text-shadow: 0 0 6px rgba(13, 202, 240, 0.5);
+    }
+
+    .appinsights-dt {
+        font-weight: 600;
+        color: #0a95b8;
+    }
+
+    .appinsights-dd {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #066d85;
+    }
+
+    .appinsights-badge {
+        font-size: 0.8rem;
+    }
+
+    .divider {
+        border-bottom: 1px solid #b9e6ff;
+        margin: 0.5rem 0 0.75rem 0;
+    }
+</style>
+
+<div class="card appinsights-card h-100 shadow-sm p-3">
+    <div class="d-flex align-items-center mb-3">
+        <i class="bi bi-graph-up-arrow fs-2 appinsights-icon me-3"></i>
+        <h5 class="mb-0 appinsights-icon">Application Insights Monitoring</h5>
+    </div>
+    <dl class="row mb-0">
+        <dt class="col-6 appinsights-dt">Server Response Time</dt>
+        <dd class="col-6 appinsights-dd">145 ms</dd>
+        <div class="divider"></div>
+
+        <dt class="col-6 appinsights-dt">Request Count</dt>
+        <dd class="col-6 appinsights-dd">8,400</dd>
+        <div class="divider"></div>
+
+        <dt class="col-6 appinsights-dt">Failed Requests</dt>
+        <dd class="col-6 appinsights-dd text-danger">
+            65 <span class="badge bg-danger appinsights-badge ms-1"><i class="bi bi-exclamation-triangle"></i> 500/404</span>
+        </dd>
+        <div class="divider"></div>
+
+        <dt class="col-6 appinsights-dt">Exceptions</dt>
+        <dd class="col-6 appinsights-dd text-warning">12</dd>
+        <div class="divider"></div>
+
+        <dt class="col-6 appinsights-dt">Dependency Failures</dt>
+        <dd class="col-6 appinsights-dd text-warning">5</dd>
+        <div class="divider"></div>
+
+        <dt class="col-6 appinsights-dt">Availability Test Status</dt>
+        <dd class="col-6 appinsights-dd text-success">
+            100% <span class="badge bg-success appinsights-badge ms-1"><i class="bi bi-check-circle"></i> 24h</span>
+        </dd>
+    </dl>
+</div>

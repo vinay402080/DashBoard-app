@@ -1,0 +1,70 @@
+﻿<style>
+    .keyvault-card {
+        border-left: 6px solid #6f42c1;
+        background: linear-gradient(135deg, #f3f0ff 0%, #e0d7ff 100%);
+        border-radius: 0.75rem;
+        transition: box-shadow 0.3s ease;
+    }
+
+        .keyvault-card:hover {
+            box-shadow: 0 0.75rem 1.5rem rgba(111, 66, 193, 0.4);
+        }
+
+    .keyvault-icon {
+        color: #6f42c1;
+        text-shadow: 0 0 6px rgba(111, 66, 193, 0.5);
+    }
+
+    .keyvault-dt {
+        font-weight: 600;
+        color: #5a3ea0;
+    }
+
+    .keyvault-dd {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #3a2a6a;
+    }
+
+    .keyvault-badge {
+        font-size: 0.8rem;
+    }
+
+    .divider {
+        border-bottom: 1px solid #d6cfff;
+        margin: 0.5rem 0 0.75rem 0;
+    }
+</style>
+
+<div class="card keyvault-card h-100 shadow-sm p-3">
+    <div class="d-flex align-items-center mb-3">
+        <i class="bi bi-shield-lock-fill fs-2 keyvault-icon me-3"></i>
+        <h5 class="mb-0 keyvault-icon">Azure Key Vault Monitoring</h5>
+    </div>
+    <dl class="row mb-0">
+        <dt class="col-6 keyvault-dt">Successful Access Requests</dt>
+        <dd class="col-6 keyvault-dd">320</dd>
+        <div class="divider"></div>
+
+        <dt class="col-6 keyvault-dt">Failed Access Attempts</dt>
+        <dd class="col-6 keyvault-dd text-danger">
+            4 <span class="badge bg-danger keyvault-badge ms-1"><i class="bi bi-x-circle"></i> Access denied</span>
+        </dd>
+        <div class="divider"></div>
+
+        <dt class="col-6 keyvault-dt">Secrets Near Expiry</dt>
+        <dd class="col-6 keyvault-dd text-warning">
+            2 <span class="badge bg-warning text-dark keyvault-badge ms-1"><i class="bi bi-clock-history"></i> within 7 days</span>
+        </dd>
+        <div class="divider"></div>
+
+        <dt class="col-6 keyvault-dt">Access Policy Changes</dt>
+        <dd class="col-6 keyvault-dd text-info">Last changed: 2025-05-01</dd>
+        <div class="divider"></div>
+
+        <dt class="col-6 keyvault-dt">Vault Status</dt>
+        <dd class="col-6 keyvault-dd text-success">
+            Healthy <span class="badge bg-success keyvault-badge ms-1"><i class="bi bi-check-circle"></i> East US</span>
+        </dd>
+    </dl>
+</div>

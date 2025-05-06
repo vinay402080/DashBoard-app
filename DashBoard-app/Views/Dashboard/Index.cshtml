@@ -82,6 +82,39 @@
             }
         </ul>
     </div>
+    <div class="container-fluid py-4">
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                @Html.Partial("_cosmosDb")
+            </div>
+            <div class="col-lg-8 col-md-6">
+                @Html.Partial("_azureStorage")
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid py-4">
+        <div class="row g-4">
+            <div class="col-lg-8 col-md-6">
+                @Html.Partial("_appInsights")
+            </div>
+            <div class="col-lg-4 col-md-6">
+                @Html.Partial("_keyVault")
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid py-4">
+        <div class="row g-4">
+            <div class="col-lg-12 col-md-6">
+                @Html.Partial("_reddisCache")
+            </div>
+            <div class="col-lg-4 col-md-6">
+               
+            </div>
+        </div>
+    </div>
+   
+
+    
 </div>
 
 @section Styles {

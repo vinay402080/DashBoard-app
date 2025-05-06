@@ -53,5 +53,14 @@ body {
     color: #20283E;
 }*/
 
+.bg-gradient-primary {
+    background: linear-gradient(90deg, #007bff 0%, #0056b3 100%);
+}
+
+.bg-gradient-success {
+    background: linear-gradient(90deg, #28a745 0%, #218838 100%);
+}
+
+
 
 
