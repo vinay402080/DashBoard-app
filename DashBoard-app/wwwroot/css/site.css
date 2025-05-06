@@ -22,4 +22,36 @@ body {
 }
 
 
+/*color combination for entire application*/
+body {
+    background-color: #F0F2F5;
+    color: #333;
+}
+
+.navbar {
+    background-color: #20283E;
+    color: #fff;
+}
+
+.sidebar {
+    background-color: #488A99;
+    color: black;
+}
+.navbar a {
+    color: #fff !important;
+}
+.navbar-nav .nav-link {
+    color: #fff !important;
+}
+
+.navbar-nav .nav-link, .sidebar a:hover {
+    color: #DBAE58;
+}
+
+/*.badge-accent {
+    background-color: #DBAE58;
+    color: #20283E;
+}*/
+
+
 

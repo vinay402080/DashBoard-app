@@ -1,4 +1,17 @@
-﻿<div class="bg-light border-end" id="sidebar-wrapper">
+﻿<div class="sidebar p-3 " id="sidebar-wrapper" style="width: 250px; height: 90vh; background-color: #488A99;">
+    <div class="profile-status-section p-3 mb-3 rounded" style="background: #e3f6f5;">
+        <div class="d-flex align-items-center">
+            <img src="~/images/icons/user_icon.jpg" alt="User" width="36" height="36" class="rounded-circle me-2" />
+            <div>
+                <div class="fw-bold text-dark">cristiano ronaldo</div>
+                <div class="d-flex align-items-center mt-1">
+                    <span class="status-dot bg-success rounded-circle me-1" style="width:10px;height:10px;display:inline-block;"></span>
+                    <span class="small text-success fw-semibold">Online</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="d-flex align-items-center bg-secondary py-3 px-3">
         <span class="fw-bold flex-grow-1 text-start  sidebar-title text-white">Dashboard Menu</span>
         @* <button class="btn btn-outline-secondary ms-2" id="sidebarToggle" aria-label="Toggle sidebar">
@@ -7,15 +20,15 @@
     </div>
     <div class="list-group list-group-flush">
         <a href="@Url.Action("Index", "Home")" class="list-group-item list-group-item-action d-flex align-items-center">
-            <img src="~/images/icons/function_app.png" alt="Function App Icon" width="32" height="32" class="me-2" />
+            <img src="~/images/icons/Home_icon.png" alt="Function App Icon" width="24" height="24" class="me-2" />
             <span class="sidebar-text">Home</span>
         </a>
         <a href="@Url.Action("Index", "DashBoard")" class="list-group-item list-group-item-action d-flex align-items-center">
-            <img src="~/images/icons/function_app.png" alt="Function App Icon" width="32" height="32" class="me-2" />
+            <img src="~/images/icons/Home_icon.png" alt="Function App Icon" width="24" height="24" class="me-2" />
             <span class="sidebar-text">Services</span>
         </a>
         <a href="@Url.Action("Privacy", "Home")" class="list-group-item list-group-item-action d-flex align-items-center">
-            <img src="~/images/icons/function_app.png" alt="Function App Icon" width="32" height="32" class="me-2" />
+            <img src="~/images/icons/Home_icon.png" alt="Function App Icon" width="24" height="24" class="me-2" />
             <span class="sidebar-text">Privacy</span>
         </a>
     </div>
