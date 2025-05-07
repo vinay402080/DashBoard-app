@@ -1,0 +1,53 @@
+﻿@{
+    ViewBag.Title = "JSON to JSON Schema Converter";
+}
+
+<h2>JSON to JSON Schema Converter</h2>
+
+<label for="jsonInput">Paste JSON:</label>
+<br />
+<textarea id="jsonInput" rows="10" cols="80" style="width: 100%;"></textarea>
+<br />
+<br />
+
+<button id="generateBtn">Generate JSON Schema</button>
+<br />
+<br />
+
+<button id="copyBtn">Copy to Clipboard</button>
+<span id="copyStatus" style="margin-left: 10px; color: green;"></span>
+
+<label for="jsonSchemaOutput">Generated JSON Schema:</label>
+<br />
+<textarea id="jsonSchemaOutput" rows="15" cols="80" style="width: 100%;" readonly></textarea>
+
+
+
+@section Scripts {
+    <script>
+        $('#generateBtn').click(function () {
+            var json = $('#jsonInput').val();
+            $.post('/JsonSchema/GenerateSchema', { jsonInput: json }, function (data) {
+                if (data.success) {
+                    $('#jsonSchemaOutput').val(JSON.stringify(JSON.parse(data.schema), null, 2));
+                } else {
+                    $('#jsonSchemaOutput').val("Error: " + data.error);
+                }
+            });
+        });
+
+        $('#copyBtn').click(function () {
+            const output = document.getElementById("jsonSchemaOutput");
+            output.select();
+            output.setSelectionRange(0, 99999); // For mobile devices
+
+            navigator.clipboard.writeText(output.value).then(function () {
+                $('#copyStatus').text("Copied!").css("color", "green");
+            }).catch(function (err) {
+                $('#copyStatus').text("Error copying to clipboard.").css("color", "red");
+            });
+            setTimeout(() => $('#copyStatus').text(''), 2000);
+        });
+    </script>
+}
+
