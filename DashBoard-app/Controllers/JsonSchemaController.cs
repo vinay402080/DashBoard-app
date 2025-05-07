@@ -20,15 +20,17 @@ namespace DashBoard_app.Controllers
         {
             try
             {
-                var schema = JsonSchema.FromSampleJson(jsonInput);
-                var schemaJson = schema.ToJson();
-                return Json(new { success = true, schema = schemaJson.ToString() });
+                var generator = new SchemaGenerator();
+                var schema = generator.GenerateCustomSchema(jsonInput);
+                var schemaJson = schema.ToString(Formatting.Indented);
+                return Json(new { success = true, schema = schemaJson });
             }
             catch (Exception ex)
             {
                 return Json(new { success = false, error = ex.Message });
             }
         }
+
 
 
 
