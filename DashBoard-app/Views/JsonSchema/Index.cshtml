@@ -21,13 +21,46 @@
 <br />
 <textarea id="jsonSchemaOutput" rows="15" cols="80" style="width: 100%;" readonly></textarea>
 
+<button id="configureToggleBtn">Configure Schema Settings</button>
+<div id="configPanel" style="display:none; border: 1px solid #ccc; padding: 10px; margin-top: 10px;">
+    <label>minLength: <input type="number" id="minLength" value="1" /></label><br />
+    <label>maxLength: <input type="number" id="maxLength" value="100" /></label><br />
+    <label>PII: <input type="checkbox" id="PII" /></label><br />
+    <label>
+        inputmode:
+        <select id="inputmode">
+            <option value="manual">manual</option>
+            <option value="auto">auto</option>
+        </select>
+    </label><br />
+    <label>inheritedProp: <input type="text" id="inheritedProp" /></label><br />
+    <label>inheritedEntity: <input type="text" id="inheritedEntity" /></label><br />
+    <label>inheritedEntityRefProp: <input type="text" id="inheritedEntityRefProp" /></label><br />
+    <label>staticValue: <input type="text" id="staticValue" /></label><br />
+</div>
 
 
 @section Scripts {
     <script>
+        $('#configureToggleBtn').click(function () {
+            $('#configPanel').toggle();
+        });
+
+
         $('#generateBtn').click(function () {
             var json = $('#jsonInput').val();
-            $.post('/JsonSchema/GenerateSchema', { jsonInput: json }, function (data) {
+            var config = {
+                minLength: parseInt($('#minLength').val()) || 1,
+                maxLength: parseInt($('#maxLength').val()) || 100,
+                PII: $('#PII').is(':checked'),
+                inputmode: $('#inputmode').val(),
+                inheritedProp: $('#inheritedProp').val(),
+                inheritedEntity: $('#inheritedEntity').val(),
+                inheritedEntityRefProp: $('#inheritedEntityRefProp').val(),
+                staticValue: $('#staticValue').val()
+            };
+
+            $.post('/JsonSchema/GenerateSchema', { jsonInput: json, config: JSON.stringify(config) }, function (data) {
                 if (data.success) {
                     $('#jsonSchemaOutput').val(JSON.stringify(JSON.parse(data.schema), null, 2));
                 } else {
