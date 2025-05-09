@@ -16,21 +16,22 @@ namespace DashBoard_app.Controllers
         }
 
         [HttpPost]
-        public ActionResult GenerateSchema(string jsonInput, string config)
+        public ActionResult GenerateSchema(string jsonInput, string config = "{}")
         {
             try
             {
-                var configObj = JsonConvert.DeserializeObject<Dictionary<string, object>>(config);
+                var configDict = JsonConvert.DeserializeObject<Dictionary<string, object>>(config);
                 var generator = new SchemaGenerator();
-                var schema = generator.GenerateCustomSchema(jsonInput, configObj);
-                var schemaJson = schema.ToString(Formatting.Indented);
-                return Json(new { success = true, schema = schemaJson });
+                var schema = generator.GenerateCustomSchema(jsonInput, configDict);
+                return Json(new { success = true, schema = schema.ToString(Formatting.Indented) });
             }
             catch (Exception ex)
             {
                 return Json(new { success = false, error = ex.Message });
             }
         }
+
+
 
 
 

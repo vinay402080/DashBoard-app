@@ -61,6 +61,30 @@ body {
     background: linear-gradient(90deg, #28a745 0%, #218838 100%);
 }
 
+/*dropdown style json configurations*/
+
+.config-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.config-row label {
+    min-width: 130px;
+    font-size: 14px;
+}
+
+.config-row input[type="text"],
+.config-row input[type="number"],
+.config-row select {
+    flex: 1;
+    padding: 2px 6px;
+    font-size: 14px;
+}
+
+
+
 
 
 

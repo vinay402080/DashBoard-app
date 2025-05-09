@@ -6,12 +6,11 @@ public class SchemaGenerator
     public JObject GenerateCustomSchema(string json, Dictionary<string, object> config)
     {
         var parsedJson = JObject.Parse(json);
-        JObject schema = new JObject
+        return new JObject
         {
             ["type"] = "object",
             ["properties"] = BuildSchemaProperties(parsedJson, "", config)
         };
-        return schema;
     }
 
     private JObject BuildSchemaProperties(JObject obj, string path, Dictionary<string, object> config)
@@ -36,19 +35,23 @@ public class SchemaGenerator
             }
             else
             {
-                properties[prop.Name] = new JObject
+                JObject fieldSchema = new JObject
                 {
                     ["type"] = new JArray("string", "null"),
-                    ["mapping"] = currentPath,
-                    ["minLength"] = config.ContainsKey("minLength") ? Convert.ToInt32(config["minLength"]) : 1,
-                    ["maxLength"] = config.ContainsKey("maxLength") ? Convert.ToInt32(config["maxLength"]) : 100,
-                    ["PII"] = config.ContainsKey("PII") && Convert.ToBoolean(config["PII"]),
-                    ["inputmode"] = config.ContainsKey("inputmode") ? config["inputmode"]?.ToString() : "manual",
-                    ["inheritedProp"] = config.ContainsKey("inheritedProp") ? config["inheritedProp"]?.ToString() : "",
-                    ["inheritedEntity"] = config.ContainsKey("inheritedEntity") ? config["inheritedEntity"]?.ToString() : "",
-                    ["inheritedEntityRefProp"] = config.ContainsKey("inheritedEntityRefProp") ? config["inheritedEntityRefProp"]?.ToString() : "",
-                    ["staticValue"] = config.ContainsKey("staticValue") ? config["staticValue"]?.ToString() : ""
+                    ["mapping"] = currentPath
                 };
+
+                // Apply config values
+                fieldSchema["minLength"] = Convert.ToInt32(config["minLength"]);
+                fieldSchema["maxLength"] = Convert.ToInt32(config["maxLength"]);
+                fieldSchema["PII"] = Convert.ToBoolean(config["PII"]);
+                fieldSchema["inputmode"] = config["inputmode"]?.ToString();
+                fieldSchema["inheritedProp"] = config["inheritedProp"]?.ToString();
+                fieldSchema["inheritedEntity"] = config["inheritedEntity"]?.ToString();
+                fieldSchema["inheritedEntityRefProp"] = config["inheritedEntityRefProp"]?.ToString();
+                fieldSchema["staticValue"] = config["staticValue"]?.ToString();
+
+                properties[prop.Name] = fieldSchema;
             }
         }
 

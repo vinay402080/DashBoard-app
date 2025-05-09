@@ -17,50 +17,128 @@
 <button id="copyBtn">Copy to Clipboard</button>
 <span id="copyStatus" style="margin-left: 10px; color: green;"></span>
 
-<label for="jsonSchemaOutput">Generated JSON Schema:</label>
-<br />
-<textarea id="jsonSchemaOutput" rows="15" cols="80" style="width: 100%;" readonly></textarea>
+<div style="position: relative;">
+    <label for="jsonSchemaOutput">Generated JSON Schema:</label><br />
+    <textarea id="jsonSchemaOutput" rows="15" cols="80" style="width: 100%;" readonly></textarea>
 
-<button id="configureToggleBtn">Configure Schema Settings</button>
-<div id="configPanel" style="display:none; border: 1px solid #ccc; padding: 10px; margin-top: 10px;">
-    <label>minLength: <input type="number" id="minLength" value="1" /></label><br />
-    <label>maxLength: <input type="number" id="maxLength" value="100" /></label><br />
-    <label>PII: <input type="checkbox" id="PII" /></label><br />
-    <label>
-        inputmode:
-        <select id="inputmode">
-            <option value="manual">manual</option>
-            <option value="auto">auto</option>
-        </select>
-    </label><br />
-    <label>inheritedProp: <input type="text" id="inheritedProp" /></label><br />
-    <label>inheritedEntity: <input type="text" id="inheritedEntity" /></label><br />
-    <label>inheritedEntityRefProp: <input type="text" id="inheritedEntityRefProp" /></label><br />
-    <label>staticValue: <input type="text" id="staticValue" /></label><br />
+    <button id="configureToggleBtn" style="position: absolute; top: 5px; right: 5px;">
+        Configure Schema Settings
+    </button>
+
+    <div id="configPanel" style="
+        display: none;
+        position: absolute;
+        top: 45px;
+        right: 11px;
+        background-color: #fff;
+        border: 1px solid #ccc;
+        padding: 10px;
+        z-index: 1000;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        border-radius: 6px;
+        width: 350px;
+    ">
+        <div class="config-row">
+            <input type="checkbox" class="config-flag" data-field="minLength" />
+            <label for="minLength">minLength:</label>
+            <input type="number" id="minLength" value="1" />
+        </div>
+
+        <div class="config-row">
+            <input type="checkbox" class="config-flag" data-field="maxLength" />
+            <label for="maxLength">maxLength:</label>
+            <input type="number" id="maxLength" value="100" />
+        </div>
+
+        <div class="config-row">
+            <input type="checkbox" class="config-flag" data-field="PII" />
+            <label for="PII">PII:</label>
+            <input type="checkbox" id="PII" />
+        </div>
+
+        <div class="config-row">
+            <input type="checkbox" class="config-flag" data-field="inputmode" />
+            <label for="inputmode">inputmode:</label>
+            <select id="inputmode">
+                <option value="manual">manual</option>
+                <option value="auto">auto</option>
+            </select>
+        </div>
+
+        <div class="config-row">
+            <input type="checkbox" class="config-flag" data-field="inheritedProp" />
+            <label for="inheritedProp">inheritedProp:</label>
+            <input type="text" id="inheritedProp" />
+        </div>
+
+        <div class="config-row">
+            <input type="checkbox" class="config-flag" data-field="inheritedEntity" />
+            <label for="inheritedEntity">inheritedEntity:</label>
+            <input type="text" id="inheritedEntity" />
+        </div>
+
+        <div class="config-row">
+            <input type="checkbox" class="config-flag" data-field="inheritedEntityRefProp" />
+            <label for="inheritedEntityRefProp">inheritedEntityRefProp:</label>
+            <input type="text" id="inheritedEntityRefProp" />
+        </div>
+
+        <div class="config-row">
+            <input type="checkbox" class="config-flag" data-field="staticValue" />
+            <label for="staticValue">staticValue:</label>
+            <input type="text" id="staticValue" />
+        </div>
+    </div>
 </div>
+
+
 
 
 @section Scripts {
     <script>
+        function getSchemaConfig() {
+            const config = {};
+            const defaults = {
+                minLength: 1,
+                maxLength: 100,
+                PII: false,
+                inputmode: "manual",
+                inheritedProp: "",
+                inheritedEntity: "",
+                inheritedEntityRefProp: "",
+                staticValue: ""
+            };
+
+            Object.keys(defaults).forEach(key => {
+                const isChecked = $(`.config-flag[data-field="${key}"]`).is(':checked');
+
+                if (isChecked) {
+                    if (key === "PII") {
+                        config[key] = $('#PII').is(':checked');
+                    } else {
+                        config[key] = $(`#${key}`).val();
+                    }
+                } else {
+                    config[key] = defaults[key];
+                }
+            });
+
+            return config;
+        }
+
+        // Toggle configuration panel
         $('#configureToggleBtn').click(function () {
             $('#configPanel').toggle();
         });
 
-
         $('#generateBtn').click(function () {
-            var json = $('#jsonInput').val();
-            var config = {
-                minLength: parseInt($('#minLength').val()) || 1,
-                maxLength: parseInt($('#maxLength').val()) || 100,
-                PII: $('#PII').is(':checked'),
-                inputmode: $('#inputmode').val(),
-                inheritedProp: $('#inheritedProp').val(),
-                inheritedEntity: $('#inheritedEntity').val(),
-                inheritedEntityRefProp: $('#inheritedEntityRefProp').val(),
-                staticValue: $('#staticValue').val()
-            };
+            const json = $('#jsonInput').val();
+            const config = getSchemaConfig();
 
-            $.post('/JsonSchema/GenerateSchema', { jsonInput: json, config: JSON.stringify(config) }, function (data) {
+            $.post('/JsonSchema/GenerateSchema', {
+                jsonInput: json,
+                config: JSON.stringify(config)
+            }, function (data) {
                 if (data.success) {
                     $('#jsonSchemaOutput').val(JSON.stringify(JSON.parse(data.schema), null, 2));
                 } else {
@@ -68,6 +146,9 @@
                 }
             });
         });
+
+
+
 
         $('#copyBtn').click(function () {
             const output = document.getElementById("jsonSchemaOutput");
