@@ -42,8 +42,8 @@ public class SchemaGenerator
                 };
 
                 // Apply config values
-                fieldSchema["minLength"] = Convert.ToInt32(config["minLength"]);
-                fieldSchema["maxLength"] = Convert.ToInt32(config["maxLength"]);
+                //fieldSchema["minLength"] = Convert.ToInt32(config["minLength"]);
+                //fieldSchema["maxLength"] = Convert.ToInt32(config["maxLength"]);
                 fieldSchema["PII"] = Convert.ToBoolean(config["PII"]);
                 fieldSchema["inputmode"] = config["inputmode"]?.ToString();
                 fieldSchema["inheritedProp"] = config["inheritedProp"]?.ToString();
